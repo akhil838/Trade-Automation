@@ -309,6 +309,12 @@ export function BacktestPanel() {
               }))}
               currentStep={currentStep}
               symbol={form.watch('symbol')}
+              actions={actions.map(a => ({
+                step: a.step,
+                action: a.action,
+                price: 0, // We'll use the candlestick price at that step
+                timestamp: a.datetime
+              }))}
             />
           )}
         </div>

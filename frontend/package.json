@@ -1,7 +1,7 @@
 {
   "name": "trading-frontend",
   "version": "1.0.0",
-  "description": "Modern React trading interface",
+  "description": "AI-powered trading agent with React interface",
   "type": "module",
   "scripts": {
     "dev": "vite",

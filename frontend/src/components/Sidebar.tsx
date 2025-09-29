@@ -34,7 +34,10 @@ export function Sidebar({ activePanel, setActivePanel, collapsed, setCollapsed }
     >
       {/* Logo and Toggle */}
       <div className="p-4 border-b border-border">
-        <div className="flex items-center justify-between">
+        <div className={cn(
+          "flex items-center",
+          collapsed ? "justify-center" : "justify-between"
+        )}>
           {!collapsed && (
             <motion.div
               initial={{ opacity: 0 }}
@@ -43,7 +46,7 @@ export function Sidebar({ activePanel, setActivePanel, collapsed, setCollapsed }
               className="flex items-center space-x-2"
             >
               <TrendingUp className="w-6 h-6 text-primary" />
-              <span className="font-semibold text-lg">Trading Terminal</span>
+              <span className="font-semibold text-lg">Trading Agent</span>
             </motion.div>
           )}
           <button
@@ -66,9 +69,11 @@ export function Sidebar({ activePanel, setActivePanel, collapsed, setCollapsed }
               <motion.button
                 key={item.id}
                 onClick={() => setActivePanel(item.id)}
+                title={collapsed ? item.label : undefined}
                 className={cn(
-                  "w-full flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                  "w-full flex items-center rounded-lg py-2.5 text-sm font-medium transition-all duration-200",
                   "hover:bg-accent hover:text-accent-foreground",
+                  collapsed ? "justify-center px-0" : "px-3",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground"

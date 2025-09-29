@@ -10,10 +10,10 @@ interface HeaderProps {
 }
 
 const panelTitles = {
-  dashboard: 'Trading Dashboard',
-  training: 'Model Training',
+  dashboard: 'Agent Dashboard',
+  training: 'Agent Training',
   backtest: 'Strategy Backtesting',
-  settings: 'Settings & Configuration'
+  settings: 'Agent Configuration'
 }
 
 export function Header({ activePanel, sidebarCollapsed, setSidebarCollapsed }: HeaderProps) {

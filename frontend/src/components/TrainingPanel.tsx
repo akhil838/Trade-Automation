@@ -158,22 +158,24 @@ export function TrainingPanel() {
       animate={{ opacity: 1 }}
       className="h-full flex flex-col space-y-6"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1">
         {/* Training Configuration */}
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 flex flex-col">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-card border border-border rounded-xl p-6 h-fit"
+            className="bg-card border border-border rounded-xl p-6 flex-1 flex flex-col"
           >
             <div className="flex items-center space-x-2 mb-6">
               <Settings className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-semibold">Training Configuration</h3>
             </div>
 
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              {/* Symbol */}
-              <div>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 flex-1 flex flex-col">
+              {/* Form Fields Container */}
+              <div className="space-y-4 flex-1">
+                {/* Symbol */}
+                <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
                   Symbol
                 </label>
@@ -277,17 +279,17 @@ export function TrainingPanel() {
                   className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
+              </div>
 
               {/* Actions */}
-              <div className="pt-4">
+              <div className="pt-4 flex-shrink-0">
                 {!isTraining ? (
                   <button
                     type="submit"
                     onClick={(e) => {
                       console.log('Training button clicked!', e)
                     }}
-                    className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer"
-                    style={{ position: 'relative', zIndex: 10 }}
+                    className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                   >
                     <Play className="w-4 h-4" />
                     <span>Start Training</span>
@@ -308,7 +310,7 @@ export function TrainingPanel() {
         </div>
 
         {/* Training Progress & Chart */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-6 flex flex-col">
           {/* TradingView Chart Test */}
           {chartData.length > 0 && (
             <WorkingTradingChart
@@ -322,6 +324,12 @@ export function TrainingPanel() {
               }))}
               currentStep={currentStep}
               symbol={form.watch('symbol')}
+              actions={actions.map(a => ({
+                step: a.step,
+                action: a.action,
+                price: 0, // We'll use the candlestick price at that step
+                timestamp: a.datetime
+              }))}
             />
           )}
         </div>
